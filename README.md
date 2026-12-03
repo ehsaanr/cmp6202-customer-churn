@@ -29,10 +29,6 @@ python src/customer_churn.py
 
 The script saves figures to `outputs/figures/` and numerical summaries to `outputs/`. In Colab, the first code cell downloads the original CSV directly from UCI, so a separate manual upload is not needed. Run all cells in order; the final cell downloads `cmp6202_report_charts.zip`. The exact files and figure numbers are listed in `docs/CHART_INSERTION_GUIDE.md`. The five chart files are: `call_failure.png`, `subscription_length.png`, `seconds_of_use.png`, `correlations.png` and `permutation_importance.png`.
 
-## Use and scope
-
-ChatGPT, accessed through Codex, assisted with code adaptation/debugging, chart generation, analysis checks and report drafting. The notebook was rerun against the cited UCI data, and key counts, metrics and figures were checked against its outputs. This package is for practice and review; the author should verify, understand and take ownership of any material before using it.
-
 ## Results
 
 The tuned Random Forest recorded test accuracy 0.944, precision 0.771, recall 0.910, F1 0.835 and ROC-AUC 0.973. It identified 81 of 89 churners, missed eight and produced 24 false positives. These results come from one split of one provider's data and do not establish performance on other providers or future cohorts.
