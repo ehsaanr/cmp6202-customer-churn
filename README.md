@@ -1,20 +1,22 @@
-# Customer Churn Prediction — CMP6202 Practice Project
+# Customer Churn Prediction — CMP6202
 
-This repository contains the reproducible materials for **Predicting Customer Churn in the Telecommunications Industry Using Machine Learning**.
+Reproducible materials for **Predicting Customer Churn in the Telecommunications Industry Using Machine Learning**.
 
 ## Contents
 
-- `docs/CMP6202_Individual_Report.docx`: Word report in the supplied CMP6202 section sequence. It embeds the available project charts and all three certificate images. It includes clearly labelled spaces for five additional screenshots that still need to be captured from the rendered notebook.
-- `notebooks/Customer_Churn.ipynb`: annotated notebook with recorded execution outputs.
-- `src/customer_churn.py`: Python analysis and chart export code.
-- `outputs/figures/`: currently available chart images.
-- `evidence/certificates/`: the three Simplilearn certificate page images shown in Appendix A.
+- `docs/CMP6202_Individual_Report.docx`: report in the supplied CMP6202 section sequence, with the report charts inserted, three certificate evidence images, and a reflection section to review and personalise.
+- `notebooks/Customer_Churn.ipynb`: annotated notebook with the completed run outputs and a chart-export cell.
+- `src/customer_churn.py`: Python analysis and chart-export script.
+- `Customer Churn.csv`: the dataset used by the notebook and script.
+- `outputs/figures/`: five chart images already embedded in the report.
+- `evidence/certificates/`: the three completed Simplilearn certificate page images.
 - `requirements.txt`: Python dependencies.
-- `data/README.md`: dataset download and licence instructions.
+- `data/README.md`: dataset citation and licence.
+- `docs/CHART_INSERTION_GUIDE.md`: chart descriptions and the report figures they accompany.
 
 ## Dataset
 
-Iranian Churn dataset, UCI Machine Learning Repository (2020), DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0. The raw CSV is not redistributed. Download it from the [UCI dataset page](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset) and place it in the repository root as `Customer Churn.csv` or `data.csv`.
+Iranian Churn, UCI Machine Learning Repository (2020), DOI [10.24432/C5JW3Z](https://doi.org/10.24432/C5JW3Z), CC BY 4.0. The included CSV may be shared and adapted with attribution. See `data/README.md` for the full citation and licence.
 
 ## Reproduce
 
@@ -25,12 +27,12 @@ python -m pip install -r requirements.txt
 python src/customer_churn.py
 ```
 
-The script writes figures to `outputs/figures/` and numerical summaries to `outputs/`. For Colab, open the notebook, upload the CSV and run cells in order. If Colab renames a duplicate upload, rename it to `Customer Churn.csv` or `data.csv`. The notebook uses a fixed seed and stratified split; the test set is held out from model selection.
+The script saves figures to `outputs/figures/` and numerical summaries to `outputs/`. In Colab, the first code cell downloads the original CSV directly from UCI, so a separate manual upload is not needed. Run all cells in order; the final cell downloads `cmp6202_report_charts.zip`. The exact files and figure numbers are listed in `docs/CHART_INSERTION_GUIDE.md`. The five chart files are: `call_failure.png`, `subscription_length.png`, `seconds_of_use.png`, `correlations.png` and `permutation_importance.png`.
+
+## Use and scope
+
+ChatGPT, accessed through Codex, assisted with code adaptation/debugging, chart generation, analysis checks and report drafting. The notebook was rerun against the cited UCI data, and key counts, metrics and figures were checked against its outputs. This package is for practice and review; the author should verify, understand and take ownership of any material before using it.
 
 ## Results
 
 The tuned Random Forest recorded test accuracy 0.944, precision 0.771, recall 0.910, F1 0.835 and ROC-AUC 0.973. It identified 81 of 89 churners, missed eight and produced 24 false positives. These results come from one split of one provider's data and do not establish performance on other providers or future cohorts.
-
-## AI use and practice status
-
-This is an AI-assisted practice project. ChatGPT supported planning, coding, analysis, visualisations and drafting. It should not be presented as independently completed university assessment work. The project owner remains responsible for reviewing and understanding the material.
